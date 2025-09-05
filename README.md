@@ -1,70 +1,96 @@
-# Getting Started with Create React App
+# Movie Finder
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Este é um aplicativo da web simples, construído com React, que permite aos usuários pesquisar filmes, visualizar detalhes e gerir uma lista de favoritos. O projeto utiliza a API do The Movie Database (TMDB) para obter os dados dos filmes.
 
-## Available Scripts
+## Funcionalidades
 
-In the project directory, you can run:
+* **Pesquisa de Filmes**: Pesquise filmes por título.
+* **Visualização de Detalhes**: Veja informações detalhadas sobre um filme, incluindo sinopse, poster e data de lançamento.
+* **Gestão de Favoritos**: Adicione e remova filmes da sua lista de favoritos.
+* **Persistência de Dados**: Os filmes favoritos são guardados no armazenamento local (localStorage) do navegador, para que não se percam ao recarregar a página.
+* **Paginação**: Navegue facilmente pelos resultados da pesquisa com controlos de paginação.
 
-### `npm start`
+## Tecnologias Utilizadas
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+* [React](https://reactjs.org/)
+* [React Router](https://reactrouter.com/)
+* [Axios](https://axios-http.com/)
+* [The Movie Database (TMDB) API](https://www.themoviedb.org/documentation/api)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Começar
 
-### `npm test`
+Siga estas instruções para obter uma cópia do projeto em funcionamento na sua máquina local para fins de desenvolvimento e teste.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Pré-requisitos
 
-### `npm run build`
+* Node.js (versão 14 ou superior)
+* npm (normalmente vem com o Node.js)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Instalação
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1.  **Clone o repositório:**
+    ```sh
+    git clone [https://github.com/seu-usuario/seu-repositorio.git](https://github.com/seu-usuario/seu-repositorio.git)
+    cd seu-repositorio
+    ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2.  **Instale as dependências:**
+    ```sh
+    npm install
+    ```
 
-### `npm run eject`
+3.  **Configure a sua chave de API:**
+    * Crie uma conta no [The Movie Database (TMDB)](https://www.themoviedb.org/signup) e obtenha uma chave de API.
+    * Crie um ficheiro chamado `.env` na raiz do projeto.
+    * Adicione a sua chave de API ao ficheiro `.env` da seguinte forma:
+        ```
+        REACT_APP_TMDB_API_KEY=sua_chave_de_api_aqui
+        ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+4.  **Inicie a aplicação:**
+    ```sh
+    npm start
+    ```
+    Isto irá executar a aplicação em modo de desenvolvimento. Abra [http://localhost:3000](http://localhost:3000) para a ver no seu navegador.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Scripts Disponíveis
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+No diretório do projeto, pode executar:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+* `npm start`: Executa a aplicação em modo de desenvolvimento.
+* `npm test`: Inicia o executor de testes no modo interativo.
+* `npm run build`: Constrói a aplicação para produção na pasta `build`.
+* `npm run eject`: Remove a dependência de compilação única do seu projeto. **Nota: esta é uma operação de sentido único. Uma vez que ejeta, não pode voltar atrás!**
 
-## Learn More
+## Estrutura do Projeto
+/
+|-- public/
+|   |-- index.html
+|   |-- ... (outros ficheiros públicos)
+|-- src/
+|   |-- components/
+|   |   |-- MovieCard.js
+|   |   |-- Pagination.js
+|   |-- hooks/
+|   |   |-- useFavorites.js
+|   |-- pages/
+|   |   |-- DetailPage.js
+|   |   |-- FavoritesPage.js
+|   |   |-- SearchPage.js
+|   |-- services/
+|   |   |-- api.js
+|   |-- App.css
+|   |-- App.js
+|   |-- index.js
+|-- .env
+|-- package.json
+|-- README.md
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+* **`public/`**: Contém o ficheiro HTML principal e outros recursos estáticos.
+* **`src/`**: Contém o código fonte da aplicação React.
+    * **`components/`**: Componentes reutilizáveis da interface do utilizador.
+    * **`hooks/`**: Hooks personalizados do React para lógica partilhada.
+    * **`pages/`**: Componentes que representam as diferentes páginas da aplicação.
+    * **`services/`**: Módulos para interagir com APIs externas.
+* **`.env`**: Ficheiro de configuração para variáveis de ambiente (como a chave de API).
